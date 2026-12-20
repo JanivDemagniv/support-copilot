@@ -75,7 +75,7 @@ export default function ChatPage() {
         {messages.map((m, i) => (
           <div key={i} className={`message ${m.role}${m.error ? " error" : ""}`}>
             <div className="bubble" dir="auto">
-              {m.content}
+              {m.role === "assistant" ? renderBold(m.content) : m.content}
             </div>
             {m.result && <AgentDetails result={m.result} />}
           </div>
@@ -102,6 +102,14 @@ export default function ChatPage() {
         </button>
       </form>
     </div>
+  );
+}
+
+// The model writes **bold** for menu paths and ticket ids; show it as bold text.
+// Splitting into React nodes (instead of injecting HTML) keeps the output safe.
+function renderBold(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") && part.length > 4 ? <strong key={i}>{part.slice(2, -2)}</strong> : part,
   );
 }
 
