@@ -1,0 +1,20 @@
+[
+  { "question": "How do I move my existing phone number to CloudDial?", "expectedDoc": "getting-started" },
+  { "question": "Which browsers are supported?", "expectedDoc": "getting-started" },
+  { "question": "My calls are not being forwarded to my mobile", "expectedDoc": "call-forwarding" },
+  { "question": "How can several agents answer the same sales line?", "expectedDoc": "call-forwarding" },
+  { "question": "Callers press 1 but nothing happens", "expectedDoc": "ivr-setup" },
+  { "question": "How do I add a holiday so the closed message plays?", "expectedDoc": "ivr-setup" },
+  { "question": "Calls stopped being logged in Salesforce", "expectedDoc": "crm-integrations" },
+  { "question": "The wrong contact opens when a call comes in", "expectedDoc": "crm-integrations" },
+  { "question": "How much does the Business plan cost?", "expectedDoc": "billing" },
+  { "question": "My payment failed, will my phones stop working?", "expectedDoc": "billing" },
+  { "question": "The other person sounds robotic and choppy", "expectedDoc": "call-quality" },
+  { "question": "I can hear the customer but they can't hear me", "expectedDoc": "call-quality" },
+  { "question": "Calls disconnect after exactly 30 seconds", "expectedDoc": "call-quality" },
+  { "question": "An employee lost their phone and can't log in with 2FA", "expectedDoc": "users-and-security" },
+  { "question": "How do I set up login with Okta?", "expectedDoc": "users-and-security" },
+  { "question": "I'm getting HTTP 429 from the API", "expectedDoc": "api-webhooks" },
+  { "question": "How do I verify that a webhook really came from CloudDial?", "expectedDoc": "api-webhooks" },
+  { "question": "My webhook was paused after errors", "expectedDoc": "api-webhooks" }
+]
