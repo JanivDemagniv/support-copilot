@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { runAgent, type ChatMessage } from "@/lib/agent";
-import { missingKeyMessage } from "@/lib/llm";
+import { isRetryable, missingKeyMessage } from "@/lib/llm";
 
 export const runtime = "nodejs";
 
@@ -52,6 +52,16 @@ export async function POST(request: Request) {
     return NextResponse.json(await runAgent(messages));
   } catch (err) {
     console.error(err);
+    if (isRetryable(err)) {
+      return NextResponse.json(
+        { error: "The AI service is busy right now. Please try again in a minute." },
+        { status: 503 },
+      );
+    }
+    const status = (err as { status?: number }).status;
+    if (status === 401 || status === 403) {
+      return NextResponse.json({ error: "The API key was rejected. Check the key in .env.local." }, { status: 500 });
+    }
     return NextResponse.json({ error: (err as Error).message ?? "Something went wrong." }, { status: 500 });
   }
 }

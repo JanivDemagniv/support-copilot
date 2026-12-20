@@ -3,7 +3,7 @@
 // enough to give, and when to hand the case to a human by opening a ticket.
 import type OpenAI from "openai";
 import { searchKnowledgeBase } from "./knowledge-base";
-import { getLlm } from "./llm";
+import { createChatCompletion } from "./llm";
 import { CATEGORIES, PRIORITIES, createTicket, getTicket, type Category, type Priority, type Ticket } from "./tickets";
 
 const MAX_TURNS = 6;
@@ -98,7 +98,6 @@ export interface AgentResult {
 }
 
 export async function runAgent(history: ChatMessage[]): Promise<AgentResult> {
-  const { client, model } = getLlm();
   const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
     { role: "system", content: SYSTEM_PROMPT },
     ...history.map((m) => ({ role: m.role, content: m.content })),
@@ -148,8 +147,7 @@ export async function runAgent(history: ChatMessage[]): Promise<AgentResult> {
   }
 
   for (let turn = 0; turn < MAX_TURNS; turn++) {
-    const response = await client.chat.completions.create({
-      model,
+    const response = await createChatCompletion({
       max_tokens: 1024,
       messages,
       tools,
